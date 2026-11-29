@@ -1,0 +1,49 @@
+name: Bug report
+description: A check reports the wrong result, the CLI misbehaves, or the action fails
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - A check (brace-depth, duplicate-fn, enum-discriminants, orphan-modules)
+        - The forge CLI
+        - The GitHub Action
+        - CI or release tooling
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `forge --version`, or the action ref you used
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Smallest reproducing source
+      description: The smallest Rust fragment that produces the result
+      render: rust
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
