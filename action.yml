@@ -1,0 +1,49 @@
+name: Soroban Forge
+description: Detect merge damage in a Rust or Soroban source tree and annotate the diff.
+author: Soro-Forge
+
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  path:
+    description: File or directory to check. Relative to the repository root.
+    required: false
+    default: .
+  checks:
+    description: Comma separated check names, or `all` for every check.
+    required: false
+    default: all
+  format:
+    description: Output format. `github` annotates the diff, `text` is plain, `json` is machine readable.
+    required: false
+    default: github
+
+runs:
+  using: composite
+  steps:
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+
+    - name: Run Soroban Forge
+      shell: bash
+      env:
+        FORGE_PATH: ${{ inputs.path }}
+        FORGE_CHECKS: ${{ inputs.checks }}
+        FORGE_FORMAT: ${{ inputs.format }}
+      run: |
+        args=(--format "$FORGE_FORMAT")
+
+        if [ "$FORGE_CHECKS" != "all" ]; then
+          IFS=',' read -ra names <<< "$FORGE_CHECKS"
+          for name in "${names[@]}"; do
+            args+=(--check "$(echo "$name" | tr -d '[:space:]')")
+          done
+        fi
+
+        args+=("$FORGE_PATH")
+
+        cargo run --quiet \
+          --manifest-path "$GITHUB_ACTION_PATH/Cargo.toml" \
+          -p forge-cli --bin forge -- "${args[@]}"

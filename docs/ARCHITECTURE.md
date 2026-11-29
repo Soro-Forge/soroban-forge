@@ -48,6 +48,21 @@ A finding that says "file is malformed" is useless. A finding that says "brace d
 **5. Fixtures are committed, small, and deliberately broken.**
 Each check ships fixtures that exhibit the defect and fixtures that do not. They are plain `.rs` files that are never compiled as part of the build.
 
+## The runner
+
+`tools/v1/reporting/forge-cli` is the only crate that reads the filesystem. It
+walks a tree, feeds each file to the checks that operate on one source file, and
+runs the module check once per directory. The checks stay pure; the runner owns
+discovery, ordering, exit codes and rendering.
+
+This keeps rule 1 intact while still giving contributors a single command to
+run. Adding a check means adding a library crate and one call in the runner, not
+changing any existing check.
+
+The runner renders three formats: plain text for a terminal, JSON for another
+program, and GitHub workflow commands for pull request annotations. The action
+at the repository root is a thin composite wrapper around the same binary.
+
 ## Why a workspace of many small crates
 
 One crate per check means `cargo test -p <tool>` runs in isolation, a broken contribution cannot break anyone else's tests, and review is confined to a single directory.

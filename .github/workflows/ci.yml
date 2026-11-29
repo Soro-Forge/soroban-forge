@@ -9,8 +9,8 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  fmt-clippy-test:
-    name: fmt, clippy, test
+  fmt-clippy:
+    name: fmt and clippy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,5 +29,48 @@ jobs:
       - name: Clippy
         run: cargo clippy --all-targets -- -D warnings
 
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
       - name: Test
         run: cargo test --all
+
+  cli:
+    name: cli smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Version
+        run: cargo run --quiet -p forge-cli --bin forge -- --version
+
+      - name: Clean fixture passes
+        run: cargo run --quiet -p forge-cli --bin forge -- --check all tools/v1/reporting/forge-cli/tests/fixtures/clean
+
+      - name: Broken fixture fails
+        shell: bash
+        run: |
+          set +e
+          cargo run --quiet -p forge-cli --bin forge -- --format github tools/v1/reporting/forge-cli/tests/fixtures/broken
+          status=$?
+          set -e
+          test "$status" -eq 1
