@@ -80,6 +80,8 @@ existing findings.
 
 The [open issues](https://github.com/Soro-Forge/soroban-forge/issues) are the roadmap. Several are marked good first issue.
 
+This repository participates in Stellar Wave. Issues added to the program carry the Wave label, and each issue names the folder it may change, its acceptance criteria and the command that proves the change works.
+
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the repository layout and [`CONTRIBUTING.md`](CONTRIBUTING.md) if you would like to build a check. Brand assets live in [`brand/`](brand).
 
 ## Licence
