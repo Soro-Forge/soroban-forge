@@ -23,7 +23,7 @@ This check reports **the line of the opening brace that was never closed**, alon
 
 ## Why it cannot use a parser
 
-Every Rust analysis crate — `syn`, `rust-analyzer`, `rustc` itself — requires the input to parse. By definition it does not. This check therefore scans the source as text.
+Every Rust analysis crate, including `syn`, `rust-analyzer` and `rustc` itself, requires the input to parse. By definition it does not. This check therefore scans the source as text.
 
 Doing that correctly is the whole difficulty. Braces appear inside string literals, raw string literals, unicode escapes such as `'\u{1F600}'`, line comments, and nested block comments, and an apostrophe may begin either a char literal or a lifetime. All of these are handled.
 
