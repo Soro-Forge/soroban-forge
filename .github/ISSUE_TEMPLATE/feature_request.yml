@@ -1,0 +1,31 @@
+name: Feature request
+description: Propose a check, a CLI flag or an action input
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What merge or review failure goes undetected today
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The check, flag or input you want
+    validations:
+      required: true
+  - type: textarea
+    id: false-positive
+    attributes:
+      label: False positive risk
+      description: What valid Rust code might this report, and how should the check avoid it
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: This can be implemented as a pure function over source text
+        - label: This does not require the input to compile
+        - label: I can provide a failing fixture
