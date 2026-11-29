@@ -80,6 +80,8 @@ existing findings.
 
 The [open issues](https://github.com/Soro-Forge/soroban-forge/issues) are the roadmap. Several are marked good first issue.
 
+We are exploring what is possible on Stellar, and we are happy to share the journey. The project is open to contributions: fixes, tests, documentation and ideas are all welcome. Every contribution is reviewed with care, and we appreciate the time and thought behind it.
+
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the repository layout and [`CONTRIBUTING.md`](CONTRIBUTING.md) if you would like to build a check. Brand assets live in [`brand/`](brand).
 
 ## Licence
