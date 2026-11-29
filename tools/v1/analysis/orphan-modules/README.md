@@ -4,7 +4,7 @@ Detects source files that no `mod` declaration references.
 
 ## What it catches
 
-Rust only compiles a file if some module declares it. A test file added to a directory but never added to `mod.rs` or `tests.rs` is not a failing test — it is not a test at all. It is never compiled, never run, and never counted against coverage.
+Rust only compiles a file if some module declares it. A test file added to a directory but never added to `mod.rs` or `tests.rs` is not a failing test. It is not a test at all. It is never compiled, never run, and never counted against coverage.
 
 This fails silently and in the most misleading possible direction: the suite passes, the file is visibly present in the repository, and the coverage figure is computed over the subset that actually ran. A contributor can add a hundred lines of tests, watch CI go green, and have contributed nothing.
 

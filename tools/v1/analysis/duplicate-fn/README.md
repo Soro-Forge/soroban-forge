@@ -4,7 +4,7 @@ Detects functions defined more than once within a single block.
 
 ## What it catches
 
-A merge conflict resolved by keeping both sides produces a file in which the same function appears twice inside one `impl`, frequently with the two bodies interleaved. The file may still parse. The compiler will eventually complain, but only after the far louder structural errors are cleared — and if the enclosing block was also left unclosed, it never gets that far at all.
+A merge conflict resolved by keeping both sides produces a file in which the same function appears twice inside one `impl`, frequently with the two bodies interleaved. The file may still parse. The compiler will eventually complain, but only after the far louder structural errors are cleared, and if the enclosing block was also left unclosed, it never gets that far at all.
 
 In one production Soroban contract a single bad merge duplicated **eighteen** functions this way:
 
