@@ -1,4 +1,4 @@
-name: Soroban Forge
+name: Soroban Merge Guard
 description: Detect merge damage in a Rust or Soroban source tree and annotate the diff.
 author: Soro-Forge
 
@@ -26,7 +26,7 @@ runs:
     - name: Install Rust
       uses: dtolnay/rust-toolchain@stable
 
-    - name: Run Soroban Forge
+    - name: Run Soroban Merge Guard
       shell: bash
       env:
         FORGE_PATH: ${{ inputs.path }}

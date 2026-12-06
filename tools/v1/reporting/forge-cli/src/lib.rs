@@ -1,4 +1,4 @@
-//! Runner for the Soroban Forge checks.
+//! Runner for the Soroban Merge Guard checks.
 //!
 //! The individual checks are independent library crates. This crate walks a
 //! tree, feeds each file to the checks that operate on a single source file,
@@ -29,7 +29,7 @@ const DEFAULT_IGNORES: &[&str] = &[
     ".vscode",
 ];
 
-/// One of the checks shipped with Soroban Forge.
+/// One of the checks shipped with Soroban Merge Guard.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Check {
     /// Unbalanced brace depth.
@@ -415,7 +415,7 @@ pub fn render_github(report: &Report) -> String {
     };
 
     output.push_str(&format!(
-        "Soroban Forge: {} {noun} in {} files\n",
+        "Soroban Merge Guard: {} {noun} in {} files\n",
         report.findings.len(),
         report.files
     ));

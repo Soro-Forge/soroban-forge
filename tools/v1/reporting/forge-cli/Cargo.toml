@@ -1,6 +1,6 @@
 [package]
 name = "forge-cli"
-description = "Command line runner for the Soroban Forge static analysis checks."
+description = "Command line runner for the Soroban Merge Guard static analysis checks."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

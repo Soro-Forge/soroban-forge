@@ -1,10 +1,8 @@
-# Soroban Forge
+# Soroban Merge Guard
 
 Static analysis and repository-health tooling for [Soroban](https://developers.stellar.org/docs/build/smart-contracts/overview) smart contract projects.
 
-> **Name note:** This project is not affiliated with [soroban-forge-labs/soroban-forge](https://github.com/soroban-forge-labs/soroban-forge), an approved Stellar Wave project with a similar name. They are separate projects with separate maintainers.
-
-Soroban Forge catches a specific and under-served class of defect: **damage introduced by the merge itself, not by any individual contributor's code.**
+Soroban Merge Guard catches a specific and under-served class of defect: **damage introduced by the merge itself, not by any individual contributor's code.**
 
 ## Why this exists
 
@@ -24,7 +22,7 @@ These are not hypothetical. Every check in this repository is derived from a rea
 
 ## What it does
 
-Soroban Forge analyses Rust source as text, so it works on files that **do not compile**, which is precisely when you need it most. Every existing Rust tool in the ecosystem requires a parseable file.
+Soroban Merge Guard analyses Rust source as text, so it works on files that **do not compile**, which is precisely when you need it most. Every existing Rust tool in the ecosystem requires a parseable file.
 
 Each check is an independent tool. Each reports the exact line where structure diverges, not where the compiler eventually gave up.
 
@@ -65,7 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Soro-Forge/soroban-forge@v1
+      - uses: Soro-Forge/soroban-merge-guard@v1
         with:
           path: contracts
 ```
@@ -80,9 +78,9 @@ GitHub Action wrappers are in this release. The next work is prebuilt action
 binaries, `#[path]` support in orphan detection, and a baseline mode for
 existing findings.
 
-The [open issues](https://github.com/Soro-Forge/soroban-forge/issues) are the roadmap. Several are marked good first issue.
+The [open issues](https://github.com/Soro-Forge/soroban-merge-guard/issues) are the roadmap. Several are marked good first issue.
 
-This repository is prepared for Stellar Wave but is not enrolled yet. Issues labelled `wave` are candidates for a future round. They are not part of the official program, and no Wave points or rewards apply until the repository is approved and the Drips bot labels issues `Stellar Wave`. See [`docs/WAVE.md`](docs/WAVE.md) for the current status and the application checklist.
+We are exploring what is possible on Stellar, and we are happy to share the journey. The project is open to contributions: fixes, tests, documentation and ideas are all welcome. Every contribution is reviewed with care, and we appreciate the time and thought behind it.
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the repository layout and [`CONTRIBUTING.md`](CONTRIBUTING.md) if you would like to build a check. Brand assets live in [`brand/`](brand).
 

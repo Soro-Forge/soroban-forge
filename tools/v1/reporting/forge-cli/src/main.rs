@@ -1,4 +1,4 @@
-//! Command line entry point for Soroban Forge.
+//! Command line entry point for Soroban Merge Guard.
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -6,7 +6,7 @@ use std::process::ExitCode;
 use forge_cli::{render_github, render_json, render_text, Check, Options, VERSION};
 
 const USAGE: &str = "\
-Run the Soroban Forge checks over a Rust source tree.
+Run the Soroban Merge Guard checks over a Rust source tree.
 
 Usage:
   forge [OPTIONS] [PATH]...

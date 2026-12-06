@@ -99,7 +99,7 @@ fn github_format_emits_annotations() {
     assert_eq!(output.status.code(), Some(1));
     assert!(text.contains("::error file="), "{text}");
     assert!(text.contains(",title=brace-depth::"), "{text}");
-    assert!(text.contains("Soroban Forge:"), "{text}");
+    assert!(text.contains("Soroban Merge Guard:"), "{text}");
 }
 
 #[test]
