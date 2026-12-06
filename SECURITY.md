@@ -1,6 +1,6 @@
 # Security Policy
 
-Soroban Forge performs static checks on source text. Findings are not a security
+Soroban Merge Guard performs static checks on source text. Findings are not a security
 audit, and a clean result is not proof that a contract is safe.
 
 Please report suspected security vulnerabilities privately using GitHub's

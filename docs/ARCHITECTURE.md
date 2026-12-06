@@ -2,7 +2,7 @@
 
 ## Principle: every check is an island
 
-Soroban Forge is deliberately structured so that **no two contributors can ever conflict with each other.**
+Soroban Merge Guard is deliberately structured so that **no two contributors can ever conflict with each other.**
 
 This is not an aesthetic preference. It is the core design constraint, and every other decision follows from it.
 
