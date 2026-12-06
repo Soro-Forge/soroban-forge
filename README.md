@@ -2,6 +2,8 @@
 
 Static analysis and repository-health tooling for [Soroban](https://developers.stellar.org/docs/build/smart-contracts/overview) smart contract projects.
 
+> **Name note:** This project is not affiliated with [soroban-forge-labs/soroban-forge](https://github.com/soroban-forge-labs/soroban-forge), an approved Stellar Wave project with a similar name. They are separate projects with separate maintainers.
+
 Soroban Forge catches a specific and under-served class of defect: **damage introduced by the merge itself, not by any individual contributor's code.**
 
 ## Why this exists
@@ -80,7 +82,7 @@ existing findings.
 
 The [open issues](https://github.com/Soro-Forge/soroban-forge/issues) are the roadmap. Several are marked good first issue.
 
-This repository participates in Stellar Wave. Issues added to the program carry the Wave label, and each issue names the folder it may change, its acceptance criteria and the command that proves the change works.
+This repository is prepared for Stellar Wave but is not enrolled yet. Issues labelled `wave` are candidates for a future round. They are not part of the official program, and no Wave points or rewards apply until the repository is approved and the Drips bot labels issues `Stellar Wave`. See [`docs/WAVE.md`](docs/WAVE.md) for the current status and the application checklist.
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the repository layout and [`CONTRIBUTING.md`](CONTRIBUTING.md) if you would like to build a check. Brand assets live in [`brand/`](brand).
 
