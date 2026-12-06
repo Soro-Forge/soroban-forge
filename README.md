@@ -63,7 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Soro-Forge/soroban-merge-guard@v1
+      - uses: Soro-merge/soroban-mergeguard@v1
         with:
           path: contracts
 ```
@@ -78,7 +78,7 @@ GitHub Action wrappers are in this release. The next work is prebuilt action
 binaries, `#[path]` support in orphan detection, and a baseline mode for
 existing findings.
 
-The [open issues](https://github.com/Soro-Forge/soroban-merge-guard/issues) are the roadmap. Several are marked good first issue.
+The [open issues](https://github.com/Soro-merge/soroban-mergeguard/issues) are the roadmap. Several are marked good first issue.
 
 We are exploring what is possible on Stellar, and we are happy to share the journey. The project is open to contributions: fixes, tests, documentation and ideas are all welcome. Every contribution is reviewed with care, and we appreciate the time and thought behind it.
 

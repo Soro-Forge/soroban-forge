@@ -108,7 +108,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Soro-Forge/soroban-merge-guard@v1
+      - uses: Soro-merge/soroban-mergeguard@v1
         with:
           path: contracts
 ```
