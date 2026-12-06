@@ -201,6 +201,33 @@ pub fn run(roots: &[PathBuf], options: &Options) -> Result<Report, Error> {
     Ok(report)
 }
 
+/// Runs the single-file checks over a source string from stdin.
+pub fn run_stdin(content: &str, name: &str, options: &Options) -> Result<Report, Error> {
+    let mut report = Report {
+        files: 1,
+        findings: Vec::new(),
+    };
+
+    let path = PathBuf::from(name);
+
+    // Run the single-file checks
+    check_source(&path, content, options, &mut report.findings);
+
+    // Note: check_orphans is intentionally skipped.
+    // The issue criteria state that orphan detection is bypassed in stdin mode
+    // because it requires directory context.
+
+    // Sort findings (same as the original `run` function)
+    report.findings.sort_by(|left, right| {
+        left.file
+            .cmp(&right.file)
+            .then(left.line.cmp(&right.line))
+            .then(left.check.cmp(&right.check))
+    });
+
+    Ok(report)
+}
+
 fn collect(path: &Path, options: &Options, files: &mut Vec<PathBuf>) -> Result<(), Error> {
     if path.is_file() {
         if is_rust(path) {
