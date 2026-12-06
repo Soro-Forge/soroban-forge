@@ -1,5 +1,5 @@
 //! Command line entry point for Soroban Merge Guard.
-
+use std::io::Read;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -15,6 +15,8 @@ Arguments:
   PATH                 File or directory to check. Defaults to the current directory.
 
 Options:
+  --stdin              Read source from standard input as a single virtual file.
+  --stdin-name <NAME>  Name to use for the virtual file when --stdin is active. [default: <stdin>]
   --check <NAME>       Run only this check. Repeatable. Use `all` for every check.
   --format <FORMAT>    text (default), json, or github for workflow annotations.
   --ignore <NAME>      Skip a directory name. Repeatable.
@@ -40,6 +42,8 @@ struct Args {
     paths: Vec<PathBuf>,
     options: Options,
     format: Format,
+    stdin: bool,
+    stdin_name: String,
 }
 
 enum Parsed {
@@ -74,13 +78,32 @@ fn main() -> ExitCode {
 }
 
 fn execute(args: Args) -> ExitCode {
-    let paths = if args.paths.is_empty() {
-        vec![PathBuf::from(".")]
+    // Validate: --stdin cannot be combined with positional paths
+    if args.stdin && !args.paths.is_empty() {
+        eprintln!("error: cannot combine --stdin with positional paths");
+        return ExitCode::from(2);
+    }
+
+    let result = if args.stdin {
+        // Read source code from standard input
+        let mut content = String::new();
+        if let Err(error) = std::io::stdin().read_to_string(&mut content) {
+            eprintln!("error: failed to read from stdin: {error}");
+            return ExitCode::from(2);
+        }
+        // Call the stdin runner from lib.rs
+        forge_cli::run_stdin(&content, &args.stdin_name, &args.options)
     } else {
-        args.paths
+        // Original logic: read from paths
+        let paths = if args.paths.is_empty() {
+            vec![PathBuf::from(".")]
+        } else {
+            args.paths
+        };
+        forge_cli::run(&paths, &args.options)
     };
 
-    match forge_cli::run(&paths, &args.options) {
+    match result {
         Ok(report) => {
             match args.format {
                 Format::Text => print!("{}", render_text(&report)),
@@ -111,6 +134,8 @@ fn parse(values: Vec<String>) -> Result<Parsed, String> {
     let mut paths = Vec::new();
     let mut options = Options::default();
     let mut format = Format::Text;
+    let mut stdin = false;
+    let mut stdin_name = "<stdin>".to_string();
     let mut index = 0usize;
     let mut positional_only = false;
 
@@ -131,6 +156,12 @@ fn parse(values: Vec<String>) -> Result<Parsed, String> {
             "-h" | "--help" => return Ok(Parsed::Help),
             "-V" | "--version" => return Ok(Parsed::Version),
             "--list-checks" => return Ok(Parsed::ListChecks),
+            "--stdin" => {
+                stdin = true;
+            }
+            "--stdin-name" => {
+                stdin_name = next(&values, &mut index, "--stdin-name")?;
+            }
             "--check" => {
                 let name = next(&values, &mut index, "--check")?;
 
@@ -177,6 +208,8 @@ fn parse(values: Vec<String>) -> Result<Parsed, String> {
         paths,
         options,
         format,
+        stdin,
+        stdin_name,
     }))
 }
 

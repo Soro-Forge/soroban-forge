@@ -1,5 +1,6 @@
+use std::io::Write;
 use std::path::PathBuf;
-use std::process::{Command, Output};
+use std::process::{Command, Output, Stdio};
 
 use forge_cli::VERSION;
 
@@ -139,4 +140,54 @@ fn missing_path_is_a_usage_error() {
 
     assert_eq!(output.status.code(), Some(2));
     assert!(stderr(&output).contains("does not exist"));
+}
+
+// Test 1: Ensure forge correctly reads and analyzes source code from standard input.
+#[test]
+fn stdin_reads_source() {
+    let mut child = Command::new(env!("CARGO_BIN_EXE_forge"))
+        .args(["--stdin"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .expect("forge should start");
+
+    let mut stdin = child.stdin.take().expect("stdin should be piped");
+    stdin.write_all(b"fn main() {").expect("write to stdin");
+    drop(stdin);
+
+    let output = child.wait_with_output().expect("wait for output");
+    assert_eq!(output.status.code(), Some(1));
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    assert!(stdout.contains("<stdin>:1"));
+}
+
+// Test 2: Ensure the --stdin-name flag correctly overrides the default virtual file name.
+#[test]
+fn stdin_name_sets_virtual_file() {
+    let mut child = Command::new(env!("CARGO_BIN_EXE_forge"))
+        .args(["--stdin", "--stdin-name", "custom.rs"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .expect("forge should start");
+
+    let mut stdin = child.stdin.take().expect("stdin should be piped");
+    stdin.write_all(b"fn main() {").expect("write to stdin");
+    drop(stdin);
+
+    let output = child.wait_with_output().expect("wait for output");
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    assert!(stdout.contains("custom.rs"));
+}
+
+// Test 3: Ensure combining --stdin with positional paths results in a usage error.
+#[test]
+fn stdin_with_paths_exits_two() {
+    let output = Command::new(env!("CARGO_BIN_EXE_forge"))
+        .args(["--stdin", "src/main.rs"])
+        .output()
+        .expect("forge should run");
+
+    assert_eq!(output.status.code(), Some(2));
 }
