@@ -9,7 +9,7 @@ members = [
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/Soro-Forge/soroban-merge-guard"
+repository = "https://github.com/Soro-merge/soroban-mergeguard"
 
 [workspace.lints.clippy]
 all = "warn"

@@ -16,7 +16,7 @@
     <path d="M 404 100 Q 408.4 117.6 426 122 Q 408.4 126.4 404 144 Q 399.6 126.4 382 122 Q 399.6 117.6 404 100 Z" fill="#F59E0B"/>
     <path d="M 104 102 Q 106.8 113.2 118 116 Q 106.8 118.8 104 130 Q 101.2 118.8 90 116 Q 101.2 113.2 104 102 Z" fill="#F59E0B"/>
   </g>
-  <text x="512" y="318" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="104" font-weight="bold" fill="#E2E8F0">Soro-Forge</text>
+  <text x="512" y="318" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="104" font-weight="bold" fill="#E2E8F0">Soro-merge</text>
   <text x="516" y="382" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="34" fill="#94A3B8">Static analysis for Soroban contract repositories</text>
   <rect x="516" y="424" width="104" height="6" rx="3" fill="#F59E0B"/>
 </svg>

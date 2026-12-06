@@ -1,6 +1,6 @@
 # Brand assets
 
-Vector sources for the Soro-Forge mark. The published PNGs are exported from
+Vector sources for the Soro-merge mark. The published PNGs are exported from
 these files, so these are the originals to edit.
 
 | File | Size | Where it is used |
